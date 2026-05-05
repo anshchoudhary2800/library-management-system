@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <div class="card shadow p-4 mx-auto" style="max-width: 400px;">
+            <h3 class="text-center mb-4">My Profile</h3>
+            <!--user information-->
+            <p><b>Name:</b>{{ user.Name }}</p>
+            <p><b>Password:</b>*******</p>
+            <p><b>Role:</b>Admin</p>
+
+            <!--action buttons-->
+            <div class="d-grid gap-2 mt-3"><a href="/forget-password" class="btn btn-primary">Change Password</a>
+                <a href="/dashboard" class="btn btn-secondary">Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+    
+</body>
+</html>

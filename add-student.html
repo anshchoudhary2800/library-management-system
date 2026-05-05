@@ -1,0 +1,255 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+    <title>Add Student Library Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"  />
+</head>
+<body>
+    <!--Top navbar start-->
+     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+       <div class="container-fluid">
+        <!--offcanvas trigger start-->
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample" aria-controls="offcanvasExample">
+        <span class="navbar-toggler-icon"></span>
+        </button>
+        <!--offcanvas trigger end-->
+
+    <a class="navbar-brand text-uppercase fw-bold text-uppercase me-auto" href="#">Library Management</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarSupportedContent">
+
+     
+        
+      <form action="/search-results" method="GET" class="d-flex w-50">
+    <input type="text" name="query" class="form-control" placeholder="search" aria-describedby="button-addon2">
+    <button class="btn btn-outline-secondary btn-primary text-white" type="button" id="button-addon2">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    </button></form>
+  
+      <ul class="navbar-nav  mb-2 mb-lg-0">
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <img src="{{ url_for('static',filename='lib.jpg') }}" class="user-icon">
+            Admin
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="/my-profile">My Profile</a></li>
+            <li><a class="dropdown-item" href="/forget-password">Change Password</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="{{ url_for('logout') }}">Logout</a></li>
+          </ul>
+        </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+    <!--Top navbar end-->
+
+     <!--Offcanvas start-->
+     
+<div class="offcanvas offcanvas-start bg-dark text-white sidebar-nav " tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
+  
+  <div class="offcanvas-body">
+    <ul class="navbar-nav">
+      <li class="nav-item">
+          <div class="text-secondary   small text-uppercase fw-bold">Core</div>
+      </li>
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="#"><i class="fas fa-tachometer-alt-fast"></i>Dashboard</a>
+        </li>
+        <li class="nav-item my-0">
+          <hr>    
+      </li>
+        <li class="nav-item">
+          <div class="text-secondary   small text-uppercase fw-bold">Inventory</div>
+      </li>
+        <li class="nav-item ">
+           <a class="nav-link active sidebar-link" data-bs-toggle="collapse" href="#booksmgmt" role="button" aria-expanded="false" aria-controls="#booksmgmt">
+            <i class="fas fa-book me-2"></i>Books Management
+            <span  class="right-icon float-end"><i class="fas fa-chevron-down"></i></span>
+           </a>
+           <div class="collapse" id="booksmgmt">
+            <div>
+              <ul class="navbar-nav ps-3">
+                 <li>
+                   <a href="/add-book" class="nav-link active"><i class="far fa-plus me-1"></i>Add New</a>
+                 </li>
+                 <li>
+                   <a href="/manage-book" class="nav-link active"><i class="fas fa-list me-2"></i>Manage All</a>
+                 </li>
+              </ul>
+             </div>
+           </div>
+        </li>
+        <li class="nav-item ">
+           <a class="nav-link active sidebar-link" data-bs-toggle="collapse" href="#studentmgmt" role="button" aria-expanded="false" aria-controls="studentmgmt">
+            <i class="fas fa-user me-2"></i>Student Management
+            <span  class="right-icon float-end"><i class="fas fa-chevron-down"></i></span>
+           </a>
+           <div class="collapse" id="studentmgmt">
+            <div>
+              <ul class="navbar-nav ps-3">
+                 <li>
+                   <a href="/add-student" class="nav-link active"><i class="far fa-plus me-1"></i>Add New</a>
+                 </li>
+                 <li>
+                   <a href="/manage-student" class="nav-link active"><i class="fas fa-list me-2"></i>Manage All</a>
+                 </li>
+              </ul>
+             </div>
+           </div>
+        </li>
+        <li class="nav-item my-0">
+          <hr>    
+        </li>
+        <li class="nav-item">
+          <div class="text-secondary   small text-uppercase fw-bold">Books Issues</div>
+      </li>
+          <li class="nav-item ">
+           <a class="nav-link active sidebar-link" data-bs-toggle="collapse" href="#bookLoansmgmt" role="button" aria-expanded="false" aria-controls="#bookLoansmgmt">
+            <i class="fas fa-book-open me-2"></i>Books Issue Details
+            <span  class="right-icon float-end"><i class="fas fa-chevron-down"></i></span>
+           </a>
+           <div class="collapse" id="bookLoansmgmt">
+            <div>
+              <ul class="navbar-nav ps-3">
+                 <li>
+                   <a href="/add-issue" class="nav-link active"><i class="far fa-plus me-1"></i>Add New</a>
+                 </li>
+                 <li>
+                   <a href="/manage-issue" class="nav-link active"><i class="fas fa-list me-2"></i>Manage All</a>
+                 </li>
+              </ul>
+             </div>
+           </div>
+        </li>
+        <li class="nav-item ">
+           <a class="nav-link active sidebar-link" data-bs-toggle="collapse" href="#studentSubmgmt" role="button" aria-expanded="false" aria-controls="studentSubmgmt">
+            <i class="fas fa-book-open me-2"></i>Books Returns Details
+            <span  class="right-icon float-end"><i class="fas fa-chevron-down"></i></span>
+           </a>
+           <div class="collapse" id="studentSubmgmt">
+            <div>
+              <ul class="navbar-nav ps-3">
+                 <li>
+                   <a href="/add-return" class="nav-link active"><i class="far fa-plus me-1"></i>Add Returns Books</a>
+                 </li>
+                 <li>
+                   <a href="/manage-return" class="nav-link active"><i class="fas fa-list me-2"></i>Manage All</a>
+                 </li>
+              </ul>
+             </div>
+           </div>
+        </li>
+        <li class="nav-item my-0">
+          <hr>    
+        </li>
+       <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="{{ url_for('logout') }}"><i class="fa-solid fa-right-from-bracket me-2"></i>Logout</a>
+        </li>
+      </ul>
+  </div>
+</div>
+     <!--offcanvas  end-->
+    
+    <!--Main content start-->
+     <main class="mt-1 pt-3">
+      <div class="container-fluid">
+        <div class="row dashboard-counts">
+          <div class="col-md-12"><h4 class="fw-bold text-uppercase">Add Student</h4>
+          </div>
+            <div class="col-md-12">
+                <div class="card">
+                  <div class="card-header">
+                    Fill the form 
+                  </div>
+                  <div class="card-body">
+                    {% with messages = get_flashed_messages() %}
+                          {% if  messages %}
+                             {% for msg in messages %}
+                               <p style="color:green;">{{ msg }}</p>
+                               {% endfor %}
+                           {% endif %}
+                      {% endwith %}
+                    <form action="/save-student" method="POST">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                 <label for="exampleInputEmail1" class="form-label"> Name</label>
+                                  <input type="Text" name="Name" class="form-control" value="{{ student[1] if student else '' }}">
+                       
+                                 </div>
+                            </div>
+                               <div class="col-md-6">
+                                <div class="mb-3">
+                                <label for="exampleInputPassword1" class="form-label">roll</label>
+                                 <input type="text" name="roll" class="form-control" value="{{ student[2] if student else ''}}">
+                                </div>
+                             </div>
+                            <div class="col md-6">
+                               <div class="mb-3">
+                               <label for="exampleInputPassword1" class="form-label">Address</label>
+                             <input type="text" class="form-control" name="Address"  value="{{ student[3] if student else '' }}">
+                              </div>
+
+
+                            </div>
+                            <div class="col-md-6">
+                                 <div class="mb-3">
+                              <label for="exampleInputPassword1" class="form-label">course</label>
+                              <input type="text" class="form-control" name="course"  value="{{ student[4] if student else ''}}">
+                                </div>
+
+                            </div>
+                            <div class="col-md-6">
+                                 <div class="mb-3">
+                              <label for="exampleInputPassword1" class="form-label">Email</label>
+                              <input type="email" class="form-control" name="Email"  value="{{ student[5] if student else ''}}">
+                                </div>
+
+
+                                <div class="col-md-12">
+                                 <div class="mb-3">
+                              <label for="exampleInputPassword1" class="form-label">phone</label>
+                              <input type="text" class="form-control" name="phone"  value="{{ student[6] if student else ''}}">
+                                </div> 
+                           
+                            
+                      </div>
+                            </div>
+
+                        <div class="col-md-12">
+                           <button type="submit" class="btn btn-success">Add/edit Successfully</button>
+                           <a href="/dashboard" class="btn btn-secondary">Cancel</a>
+                           <a href="/dashboard" class="btn btn-primary">Back Dashboard</a>
+                        </div>
+                           
+                    </div>
+
+                    </form>
+                  </div>
+                </div>
+            </div>
+          
+              
+              
+              
+              
+         
+          
+        </div>
+      </div>
+       
+     </main>
+     <!--main content end-->
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
